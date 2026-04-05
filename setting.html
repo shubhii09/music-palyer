@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Settings — Shubh Music</title>
+    <link rel="stylesheet" href="setting.css">
+</head>
+<body>
+    <header class="settings-header">
+        <a href="index.html" class="settings-back">← Home</a>
+        <h1>Settings</h1>
+    </header>
+
+    <form id="settings-form">
+        <fieldset class="settings-block">
+            <legend>Theme</legend>
+            <label for="theme">Light / Dark mode</label>
+            <select id="theme" name="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+        </fieldset>
+
+        <fieldset class="settings-block">
+            <legend>Playback</legend>
+            <label for="volume">Default volume (<span id="volume-value">80</span>%)</label>
+            <input type="range" id="volume" name="volume" min="0" max="100" value="80">
+            <p class="settings-hint">New tracks use this level when they start playing.</p>
+        </fieldset>
+
+        <fieldset class="settings-block">
+            <legend>Data</legend>
+            <p class="settings-hint">Remove your recently played list (stored on this device only).</p>
+            <button type="button" id="clear-recent" class="btn-secondary">Clear recently played</button>
+        </fieldset>
+
+        <button type="submit" class="btn-primary">Save</button>
+    </form>
+
+    <script src="setting.js"></script>
+</body>
+</html>

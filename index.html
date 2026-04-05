@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shubh Music</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.img.jpg" alt="Shubh Music">
+            <div class="logoname">Shubh Music</div>
+        </div>
+        <ul class="nav-link">
+            <li><a href="#home-section" id="home-menu">Home</a></li>
+            <li><a href="playlist.html" id="playlist-menu">Playlist</a></li>
+            <li><a href="#library-section" id="library-menu">Library</a></li>
+            <li><a href="setting.html" id="setting-menu">Settings</a></li>
+        </ul>
+        <div class="search-bar">
+            <input type="search" id="searchBar" placeholder="Search songs or artists…" autocomplete="off">
+        </div>
+        <div class="profile">
+            <img src="assets/kartik.jpg" alt="Profile">
+        </div>
+    </nav>
+
+    <section id="home-section">
+        <h1 class="section-title">Favourites</h1>
+        <p class="section-sub">Click a card to play in the player below</p>
+        <div class="music-cards" id="music-cards"></div>
+    </section>
+
+    <section id="library-section" class="library-section--hidden">
+        <h2 class="section-title section-title--sm">Library</h2>
+        <div class="library-cards" id="library-cards"></div>
+    </section>
+
+    <hr>
+
+    <section class="recommended-block">
+        <h1 class="section-title section-title--left">Recommended</h1>
+        <div class="container" id="songsContainer"></div>
+    </section>
+
+    <audio id="audioPlayer" preload="metadata" class="sr-only"></audio>
+
+    <div id="now-playing" class="now-playing" aria-live="polite">
+        <img id="np-art" class="now-playing__art" src="" alt="">
+        <div class="now-playing__main">
+            <div class="now-playing__meta">
+                <div id="np-title" class="now-playing__title">Nothing playing</div>
+                <div id="np-artist" class="now-playing__artist"></div>
+            </div>
+            <div class="now-playing__timeline">
+                <span id="np-current" class="now-playing__time">0:00</span>
+                <div class="now-playing__seek-wrap">
+                    <input type="range" id="np-seek" class="now-playing__seek" min="0" max="1000" value="0" aria-label="Seek">
+                    <div id="np-bar" class="now-playing__bar"></div>
+                </div>
+                <span id="np-duration" class="now-playing__time">0:00</span>
+            </div>
+        </div>
+        <div class="now-playing__controls">
+            <button type="button" id="np-prev" class="np-btn" aria-label="Previous">⏮</button>
+            <button type="button" id="np-play" class="np-btn np-btn--primary" aria-label="Play">▶</button>
+            <button type="button" id="np-next" class="np-btn" aria-label="Next">⏭</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <section id="recently-played-section">
+        <h1 class="section-title">Recently played</h1>
+        <div id="recently"></div>
+    </section>
+
+    <script src="player.js"></script>
+    <script src="node.js"></script>
+    <script src="recommended.js"></script>
+</body>
+
+</html>

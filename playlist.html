@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Playlist — Shubh Music</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+</head>
+<body class="playlist-page">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.img.jpg" alt="Shubh Music">
+            <div class="logoname">Shubh Music</div>
+        </div>
+        <ul class="nav-link">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="playlist.html" aria-current="page">Playlist</a></li>
+            <li><a href="index.html#library-section">Library</a></li>
+            <li><a href="setting.html">Settings</a></li>
+        </ul>
+    </nav>
+    <main class="playlist-main">
+        <h1 class="section-title">Your queue</h1>
+        <p class="playlist-page__hint">Build a queue by playing songs from the home page — use <strong>Next</strong> and <strong>Previous</strong> in the bottom player to move through the list you started from (recommended picks, library, or search).</p>
+        <p class="playlist-page__cta"><a href="index.html" class="playlist-page__link">← Back to music</a></p>
+    </main>
+    <script>
+      try {
+        const s = JSON.parse(localStorage.getItem("settings") || "{}");
+        document.body.classList.add(
+          s.theme === "light" ? "theme-light" : "theme-dark"
+        );
+      } catch (e) {
+        document.body.classList.add("theme-dark");
+      }
+    </script>
+</body>
+</html>
